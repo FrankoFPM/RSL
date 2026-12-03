@@ -1,6 +1,5 @@
 # The Edge Deployment Gap: SLR Replication Package
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444005.svg)](https://doi.org/10.5281/zenodo.24444005)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
@@ -29,10 +28,6 @@ string. Three Python scripts rebuild the PRISMA counts, the descriptive
 statistics and the manuscript figures from those files, and stop with an error
 if any number differs from the one reported in the paper.
 
-**Authors:** Johann Gudwig Camiloaga Cuenca, Franco Johan Perez Melgarejo,
-Juan A. Alcántara-Núñez (corresponding author). Universidad Tecnológica del
-Perú.
-
 ---
 
 ## Repository structure
@@ -42,7 +37,6 @@ Perú.
 ├── README.md                  This file
 ├── LICENSE                    MIT (code in scripts/)
 ├── LICENSE-DATA               CC BY 4.0 (data/, docs/, outputs/)
-├── CITATION.cff               Machine-readable citation (GitHub "Cite this repository")
 ├── requirements.txt           Python dependencies
 │
 ├── data/                      Raw and processed data (see data/README.md for the dictionary)
@@ -81,12 +75,9 @@ needed; the scripts only read the files in `data/`.
 
 ## How to reproduce the results
 
-**1. Get the code**
+**1. Get the package**
 
-```bash
-git clone https://github.com/FrankoFPM/RSL.git
-cd RSL
-```
+Download and extract the anonymized replication package, then open a terminal in its root directory.
 
 **2. Create an environment and install the dependencies**
 
@@ -186,23 +177,7 @@ The scripts check these values against the data and fail if any differs:
 
 ## How to cite
 
-If you reuse this package, please cite the article and the replication
-package. GitHub's **"Cite this repository"** button reads `CITATION.cff`.
-
-```bibtex
-@misc{CamiloagaPerezAlcantara2026RSLpackage,
-  author       = {Camiloaga Cuenca, Johann Gudwig and Perez Melgarejo, Franco Johan
-                  and Alc{\'a}ntara-N{\'u}{\~n}ez, Juan A.},
-  title        = {Replication package: The Edge Deployment Gap. A Systematic Review of
-                  Large Language Model Optimization for Resource-Constrained Devices (2024--2026)},
-  year         = {2026},
-  version      = {1.0.0},
-  howpublished = {\url{https://github.com/FrankoFPM/RSL}},
-  note         = {Code: MIT License. Data: CC BY 4.0}
-}
-```
-
-> The citation of the article itself will be added here once it is published.
+Citation details and permanent repository/DOI links will be restored upon acceptance.
 
 ## License
 
@@ -213,9 +188,3 @@ package. GitHub's **"Cite this repository"** button reads `CITATION.cff`.
 Bibliographic metadata were exported from Scopus and Web of Science; abstracts,
 cited references, funding texts and e-mail addresses were removed before
 publication. The reviewed articles remain the property of their publishers.
-
-## Contact
-
-Juan A. Alcántara-Núñez (corresponding author), Universidad Tecnológica del
-Perú. Questions about the data or scripts can also be opened as
-[GitHub issues](https://github.com/FrankoFPM/RSL/issues).
