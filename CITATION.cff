@@ -6,20 +6,29 @@ authors:
   - family-names: "Camiloaga Cuenca"
     given-names: "Johann Gudwig"
     affiliation: "Universidad Tecnológica del Perú"
+    orcid: "https://orcid.org/0009-0004-0750-0996"
   - family-names: "Perez Melgarejo"
     given-names: "Franco Johan"
     affiliation: "Universidad Tecnológica del Perú"
+    orcid: "https://orcid.org/0009-0001-0017-1390"
   - family-names: "Alcántara-Núñez"
     given-names: "Juan A."
     affiliation: "Universidad Tecnológica del Perú"
+    orcid: "https://orcid.org/0000-0002-7561-3448"
 version: "1.0.0"
 date-released: "2026-10-27"
+doi: "10.5281/zenodo.24444005"
 repository-code: "https://github.com/FrankoFPM/RSL"
-license: [MIT, CC-BY-4.0]
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - large language models
   - edge computing
-  - quantization
   - model compression
+  - quantization
+  - pruning
+  - knowledge distillation
+  - hardware evaluation
   - systematic literature review
   - PRISMA
