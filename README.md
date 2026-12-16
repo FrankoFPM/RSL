@@ -18,14 +18,15 @@ The search ran on Scopus and Web of Science and retrieved 724 records. After
 de-duplication, eligibility filtering, title/abstract screening and full-text
 assessment, 73 journal articles published between 2024 and 2026 form the
 corpus. Quantization is the most frequent technique (42 studies), followed by
-pruning/sparsity (19), low-rank adaptation (15) and knowledge distillation
-(14). Only 9 studies (12.3%) name a concrete edge platform and report physical
-metrics measured on it, and none of the low-rank (LoRA/PEFT) studies does so.
+pruning/sparsity (19), low-rank methods (15) and knowledge distillation (14).
+Only 9 studies (12.3%) name a concrete edge platform and report physical
+metrics measured on it, and none of the 15 low-rank (LoRA/PEFT) studies
+validates on-device training on edge hardware.
 
 Everything needed to audit or extend the review is here: the original database
 exports, every screening decision with its reason, the data extraction matrix
-(Annex A), the quality assessment (Annex B), the protocol and the exact search
-string. Three Python scripts rebuild the PRISMA counts, the descriptive
+(Appendix A), the quality assessment (Appendix B), the protocol and the exact
+search string. Three Python scripts rebuild the PRISMA counts, the descriptive
 statistics and the manuscript figures from those files, and stop with an error
 if any number differs from the one reported in the paper.
 
@@ -37,7 +38,7 @@ Perú.
 
 ## Repository structure
 
-```
+```text
 .
 ├── README.md                  This file
 ├── LICENSE                    MIT (code in scripts/)
@@ -50,8 +51,8 @@ Perú.
 │   ├── wos_raw.csv                Web of Science export, 138 records
 │   ├── screening_title_abstract.csv  149 screened records + decision + reason
 │   ├── fulltext_exclusions.csv    7 records excluded at full text + reason
-│   ├── corpus_73.csv              Data extraction matrix of the 73 studies (Annex A)
-│   ├── quality_assessment.csv     Quality assessment QA1-QA3 (Annex B)
+│   ├── corpus_73.csv              Data extraction matrix of the 73 studies (Appendix A)
+│   ├── quality_assessment.csv     Quality assessment QA1-QA3 (Appendix B)
 │   ├── keyword_corrections_log.csv  Audit log of keyword corrections
 │   └── screening_workbook.xlsx    Original working workbook (provenance)
 │
@@ -72,8 +73,8 @@ Perú.
 
 ## Requirements
 
-* Python **3.10 or newer**
-* pandas >= 2.0, matplotlib >= 3.7, networkx >= 3.0
+- Python **3.10 or newer**
+- pandas >= 2.0, matplotlib >= 3.7, networkx >= 3.0
 
 Tested on Python 3.10 (pandas 2.3, matplotlib 3.10, Windows) and Python 3.13
 (pandas 3.0, matplotlib 3.11, Linux). No GPU, internet access or API key is
@@ -110,7 +111,7 @@ Rebuilds every count of the flow diagram from the raw exports
 (724 → 553 → 168 → 163 → 149 → 80 → 73) and writes
 `outputs/tables/prisma_flow.{csv,md}`. Expected last line:
 
-```
+```text
 [OK] All PRISMA counts match the manuscript.
 ```
 
@@ -125,7 +126,7 @@ RQ4 to `outputs/tables/`: technique frequencies, platform distribution,
 technique x platform matrix, journals, Bradford zones, Lotka distribution and
 quality-assessment summary. Expected last line:
 
-```
+```text
 [OK] All corpus statistics match the manuscript.
 ```
 
@@ -140,7 +141,7 @@ python scripts/generate_charts.py
 | `fig1_prisma_flow.pdf` | Figure 1. PRISMA 2020 flow diagram |
 | `fig2_thematic_map.pdf` | Figure 2. Strategic thematic map of author keywords |
 | `fig3_rq4_matrix.pdf` | Figure 3. Optimization family x hardware platform (RQ4) |
-| `figS1_technique_frequency.pdf` | Supplementary. Studies per optimization family (RQ1) |
+| `figS1_technique_frequency.pdf` | Additional figure (not in PDF). Studies per optimization family (RQ1; data in Table 3 of the manuscript) |
 | `thematic_map_data.csv` | Centrality and density values behind Figure 2 |
 
 The three steps are independent and each takes a few seconds. Run them from
@@ -169,19 +170,19 @@ The scripts check these values against the data and fail if any differs:
 
 ## Declared limitations
 
-* **Sources.** Only Scopus and Web of Science were available. Criterion EC-4
+- **Sources.** Only Scopus and Web of Science were available. Criterion EC-4
   removed conference proceedings, an important publication channel in
   machine-learning systems.
-* **Search string.** Parameter-efficient fine-tuning terms (LoRA, PEFT) were
+- **Search string.** Parameter-efficient fine-tuning terms (LoRA, PEFT) were
   not included; low-rank studies were retrieved only when indexed under
   compression or deployment terms.
-* **Hardware reporting.** 56 of 73 studies (76.7%, QA1 <= 0.5) do not identify
+- **Hardware reporting.** 56 of 73 studies (76.7%, QA1 <= 0.5) do not identify
   a specific hardware platform (54 use generic descriptors such as "edge
   devices" and 2 report no hardware), and 8 of the 17 studies with QA1 = 1.0
   validate on non-edge platforms or without qualifying edge measurements; thus
   physical-metric analysis is restricted to the 9 Group A studies (12.3%).
-* **Quality assessment** is descriptive and does not weight the synthesis.
-* **Language.** Free-text reasons, screening notes and the `main_result_es`
+- **Quality assessment** is descriptive and does not weight the synthesis.
+- **Language.** Free-text reasons, screening notes and the `main_result_es`
   column are in Spanish, the working language of the review team.
 
 ## How to cite
@@ -197,6 +198,7 @@ package. GitHub's **"Cite this repository"** button reads `CITATION.cff`.
                   Large Language Model Optimization for Resource-Constrained Devices (2024--2026)},
   year         = {2026},
   version      = {1.0.0},
+  doi          = {10.5281/zenodo.24444005},
   howpublished = {\url{https://github.com/FrankoFPM/RSL}},
   note         = {Code: MIT License. Data: CC BY 4.0}
 }
@@ -206,8 +208,8 @@ package. GitHub's **"Cite this repository"** button reads `CITATION.cff`.
 
 ## License
 
-* Code (`scripts/`): [MIT License](LICENSE).
-* Data, documentation and generated outputs (`data/`, `docs/`, `outputs/`):
+- Code (`scripts/`): [MIT License](LICENSE).
+- Data, documentation and generated outputs (`data/`, `docs/`, `outputs/`):
   [Creative Commons Attribution 4.0 International](LICENSE-DATA).
 
 Bibliographic metadata were exported from Scopus and Web of Science; abstracts,
