@@ -1,6 +1,6 @@
 # The Edge Deployment Gap: SLR Replication Package
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444005.svg)](https://doi.org/10.5281/zenodo.24444005)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444004.svg)](https://doi.org/10.5281/zenodo.24444004)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
@@ -197,8 +197,8 @@ package. GitHub's **"Cite this repository"** button reads `CITATION.cff`.
   title        = {Replication package: The Edge Deployment Gap. A Systematic Review of
                   Large Language Model Optimization for Resource-Constrained Devices (2024--2026)},
   year         = {2026},
-  version      = {1.0.0},
-  doi          = {10.5281/zenodo.24444005},
+  version      = {1.0.1},
+  doi          = {10.5281/zenodo.24444004},
   howpublished = {\url{https://github.com/FrankoFPM/RSL}},
   note         = {Code: MIT License. Data: CC BY 4.0}
 }

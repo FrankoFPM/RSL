@@ -15,9 +15,9 @@ authors:
     given-names: "Juan A."
     affiliation: "Universidad Tecnológica del Perú"
     orcid: "https://orcid.org/0000-0002-7561-3448"
-version: "1.0.0"
-date-released: "2026-10-27"
-doi: "10.5281/zenodo.24444005"
+version: "1.0.1"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.24444004"
 repository-code: "https://github.com/FrankoFPM/RSL"
 license:
   - MIT
